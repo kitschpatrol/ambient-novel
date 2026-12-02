@@ -1,25 +1,24 @@
 import type { Handle } from '@sveltejs/kit'
+import type { MinifierOptions } from 'html-minifier'
 import { minify } from 'html-minifier'
 // eslint-disable-next-line import/no-unresolved
 import { building } from '$app/environment'
 
-const minificationOptions = {
+const minificationOptions: MinifierOptions = {
 	collapseBooleanAttributes: true,
 	collapseWhitespace: true,
 	conservativeCollapse: true,
 	decodeEntities: true,
-	html5: true,
 	ignoreCustomComments: [/^#/],
 	minifyCSS: true,
 	minifyJS: false,
 	removeAttributeQuotes: true,
 	removeComments: false, // Some hydration code needs comments, so leave them in
+	removeDefaultTypeAttributes: true,
 	removeOptionalTags: true,
 	removeRedundantAttributes: true,
-	removeScriptTypeAttributes: true,
-	removeStyleLinkTypeAttributes: true,
 	sortAttributes: true,
-	sortClassName: true,
+	sortClassNames: true,
 }
 
 // eslint-disable-next-line jsdoc/require-jsdoc
@@ -27,7 +26,7 @@ export async function handle({ event, resolve }: Parameters<Handle>[0]) {
 	let page = ''
 
 	return resolve(event, {
-		transformPageChunk({ done, html }) {
+		async transformPageChunk({ done, html }) {
 			page += html
 			// Hold back partial chunks until the whole page is available
 			if (!done) {

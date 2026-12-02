@@ -11,8 +11,6 @@ auditConfig:
     # upgrading to Vite 6+ and vitest 5.
     # cspell:disable-next-line
     - GHSA-82fw-gwwq-j7x9
-minimumReleaseAgeExclude:
-  - '@kitschpatrol/chagent@0.4.0'
 overrides:
   # SvelteKit 2's Svelte 4 detection in `client/state.svelte.js` fails in the server bundle,
   # because esbuild reformats `onMount` so it no longer matches the detection regex. Rollup
@@ -22,6 +20,9 @@ overrides:
   vite@5>rollup: 4.64.5
 peerDependencyRules:
   allowedVersions:
+    # Optional peer used only by the unused `@cloudflare/workers-utils/test-helpers` export that
+    # wrangler never loads. Remove after upgrading to vitest 4+ (with Vite 6+ and Svelte 5).
+    '@cloudflare/workers-utils@0.59>vitest': ^3.2.7
     # Remove once the installed version declares ESLint 10 support.
     # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075
     # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081
