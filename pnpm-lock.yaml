@@ -204,10 +204,10 @@ importers:
         specifier: ^0.6.1
         version: 0.6.1(prettier@3.10.1)
       '@sveltejs/adapter-static':
-        specifier: ^3.0.10
+        specifier: ^3.0.11
         version: 3.0.11(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@3.1.2(supports-color@10.2.2)(svelte@4.2.20)(vite@5.4.21(@types/node@24.13.6)(lightningcss@1.33.0)(terser@5.51.4)))(svelte@4.2.20)(typescript@6.0.3)(vite@5.4.21(@types/node@24.13.6)(lightningcss@1.33.0)(terser@5.51.4)))
       '@sveltejs/kit':
-        specifier: ^2.70.3
+        specifier: ^2.70.4
         version: 2.70.4(@sveltejs/vite-plugin-svelte@3.1.2(supports-color@10.2.2)(svelte@4.2.20)(vite@5.4.21(@types/node@24.13.6)(lightningcss@1.33.0)(terser@5.51.4)))(svelte@4.2.20)(typescript@6.0.3)(vite@5.4.21(@types/node@24.13.6)(lightningcss@1.33.0)(terser@5.51.4))
       '@sveltejs/vite-plugin-svelte':
         specifier: ^3.1.2
@@ -7217,8 +7217,8 @@ packages:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
     engines: {node: '>=18'}
 
-  sisteransi@2.0.0:
-    resolution: {integrity: sha512-2WCqLdt12eN6ehLI50S2/ZxoowXU3DD1KVPRyVP0WEsFahrGZZmCdq1K59qjJljMRIDTwx1D9YaRK+hDneBUMg==}
+  sisteransi@2.0.1:
+    resolution: {integrity: sha512-Xeg0ma58PRiVJnAZKotI4Re8LKcjRIvle3ynYviPguyb7NVYgMqnhCf0zQxxkKj26vxL0ZPsC9cicDyRDeZbwA==}
     engines: {node: '>=20'}
 
   slash@5.1.0:
@@ -8947,14 +8947,14 @@ snapshots:
     dependencies:
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
-      sisteransi: 2.0.0
+      sisteransi: 2.0.1
 
   '@clack/prompts@1.9.0':
     dependencies:
       '@clack/core': 1.6.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
-      sisteransi: 2.0.0
+      sisteransi: 2.0.1
 
   '@cloudflare/kv-asset-handler@0.5.1': {}
 
@@ -16095,7 +16095,7 @@ snapshots:
       mrmime: 2.0.1
       totalist: 3.0.1
 
-  sisteransi@2.0.0: {}
+  sisteransi@2.0.1: {}
 
   slash@5.1.0: {}
 
