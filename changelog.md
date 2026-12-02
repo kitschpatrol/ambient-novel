@@ -5,16 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+(Node.js support requirements have sometimes increased in minor or patch releases.)
+
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [2.1.4] - 2026-12-02
+
+### Changed
+
+- Refresh the playback, navigation, and download icons with Font Awesome 7.
 
 ### Fixed
 
 - Preserve content when unwrapping nested HTML tags and insert replacement text literally during content generation.
 - Report MP3 metadata-writing failures correctly and preserve the underlying error.
+- Preserve the original errors from FFmpeg and other external commands when content generation fails.
 
 ### Documentation
 
 - Clarify architecture notes and link content-generation prerequisites to the FFmpeg, WhisperX, and Coqui installation instructions.
+- Remove the obsolete Node.js 22 setting from `.env.example`.
 
 ### Maintenance
 
@@ -27,6 +37,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Restrict HTTPS certificate setup to local development and preview servers, and set browser build targets aligned with Tailwind CSS 4.
 - Validate generated book data in the loader and tighten TypeScript checking across application and content scripts.
 - Remove unused open-source credit enumeration and generated license-data code.
+- Generate changelog entries with `chagent` during `pnpm release` and seed the changelog from past releases.
+- Restrict GitHub release triggers to version tags with major, minor, and patch components.
+- Refresh and pin GitHub Actions used for CI, repository metadata, dependency updates, and releases.
+- Skip loopback URLs and allow empty results in automated link checks.
+- Use pnpm to link contributor agent skills from shared-config and `modern-web-guidance`.
+- Tighten dependency build-script approvals and configure pnpm peer exceptions for ESLint and Wrangler tooling.
+- Update Tailwind CSS handling for Svelte linting and keep temporary Vite bundles out of parallel lint checks.
+- Let Vite use the configured browser when opening the local site.
+- Migrate chapter-track dragging to ScrollBooster 4 while preserving native keyboard and wheel scrolling.
+- Migrate prerendered page minification to the asynchronous `html-minifier` 5 API.
+- Raise the declared SvelteKit and static adapter minimums to 2.70.4 and 3.0.11.
+- Refresh Tailwind CSS, Wrangler, and content-generation tools including glob 15 and Execa 10, and remove redundant type packages and unused native build dependencies.
 
 ## [2.1.3] - 2026-05-18
 
@@ -89,8 +111,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Set up Node.js 22+/pnpm development, SvelteKit 2 and Tailwind CSS 4 builds, shared linting, and Cloudflare Workers deployment and release tooling.
 
-[Unreleased]: https://github.com/kitschpatrol/ambient-novel/compare/v2.1.3...HEAD
 [2.1.0]: https://github.com/kitschpatrol/ambient-novel/releases/tag/v2.1.0
 [2.1.1]: https://github.com/kitschpatrol/ambient-novel/compare/v2.1.0...v2.1.1
 [2.1.2]: https://github.com/kitschpatrol/ambient-novel/compare/v2.1.1...v2.1.2
 [2.1.3]: https://github.com/kitschpatrol/ambient-novel/compare/v2.1.2...v2.1.3
+[2.1.4]: https://github.com/kitschpatrol/ambient-novel/compare/v2.1.3...v2.1.4
