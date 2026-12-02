@@ -6,7 +6,7 @@
 	import { asset } from '$app/paths'
 	import Audio from '$lib/components/Audio.svelte'
 	// Import AudioFadeProxy from '$lib/components/AudioFadeProxy.svelte';
-	import ScrollBooster from 'scrollbooster'
+	import { ScrollBooster } from 'scrollbooster'
 	import { onDestroy, onMount, tick } from 'svelte'
 	import { spring } from 'svelte/motion'
 	import tinycolor from 'tinycolor2'
@@ -82,6 +82,9 @@
 			bounce: true,
 			content: scrollAreaElement,
 			direction: 'horizontal',
+			// ScrollBooster 4 enables keyboard and wheel handling by default, keep leaving both to the
+			// browser's native scrolling as in 3.x (the wheel handler below relies on native scrolling)
+			keyboard: false,
 			onPointerDown() {
 				// Doesn't fire on ios mobile while inertial scroll animation is playing
 				isSeeking = true
@@ -98,6 +101,7 @@
 			pointerMode: 'mouse',
 			scrollMode: 'native',
 			viewport: scrollWrapperElement,
+			wheel: false,
 			// OnPointerUp: (e) => {
 			// 	// Play / pause on click without drag
 			// 	if (clickToTogglePlayPause && isSeeking) {

@@ -9,7 +9,6 @@ export default knipConfig({
 	],
 	ignoreBinaries: ['jq'],
 	ignoreDependencies: [
-		'@kitschpatrol/chagent', // Typically invoked through bumpp's --execute argument, which Knip doesn't parse
 		'@types/howler',
 		'@types/pdf-parse',
 		'modern-web-guidance', // Provides an agent skill through pnpm's skill linking.

@@ -17,7 +17,6 @@ export default cspellConfig({
 		'blowin',
 		'boomf',
 		'buncha',
-		'chagent',
 		'coffeeshops',
 		'completingness',
 		'daoist',
