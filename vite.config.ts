@@ -1,4 +1,5 @@
 import { sveltekit } from '@sveltejs/kit/vite'
+import metascope from 'unplugin-metascope/vite'
 import { defineConfig } from 'vite'
 import mkcert from 'vite-plugin-mkcert'
 
@@ -17,7 +18,7 @@ export default defineConfig({
 		'process.env.NODE_ENV':
 			process.env.NODE_ENV === 'production' ? '"production"' : '"development"',
 	},
-	plugins: [sveltekit(), isLocalServer ? mkcert() : []],
+	plugins: [sveltekit(), metascope(), isLocalServer ? mkcert() : []],
 	server: {
 		open: true,
 		proxy: {},
