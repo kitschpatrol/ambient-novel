@@ -25,9 +25,6 @@ overrides:
   vite@5>rollup: 4.64.5
 peerDependencyRules:
   allowedVersions:
-    # Optional peer used only by the unused `@cloudflare/workers-utils/test-helpers` export that
-    # wrangler never loads. Remove after upgrading to vitest 4+ (with Vite 6+ and Svelte 5).
-    '@cloudflare/workers-utils@0.59>vitest': ^3.2.7
     # Remove once the installed version declares ESLint 10 support.
     # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075
     # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081

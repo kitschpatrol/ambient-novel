@@ -39,9 +39,8 @@
 		"generate-release-files": "chagent && pnpm generate-package-info",
 		"lint": "ksc lint && pnpm check",
 		"prepare": "svelte-kit sync",
-		"preview": "vite preview --host",
-		"preview-server": "poptab && open https://localhost:8787 && wrangler dev --show-interactive-dev-session false --https-cert-path ~/.vite-plugin-mkcert/cert.pem --https-key-path ~/.vite-plugin-mkcert/dev.pem",
-		"release": "bumpp --preid preview --commit 'Release: %s' --push false --all --execute 'pnpm generate-release-files' && pnpm build && wrangler deploy && git push --follow-tags",
+		"preview": "poptab && vite preview --host",
+		"release": "bumpp --preid preview --commit 'Release: %s' --push false --all --execute 'pnpm generate-release-files' && pnpm build && cf deploy ./build && git push --follow-tags",
 		"scrape-pdf": "tsx ./scripts/scrape-pdf.ts",
 		"test": "vitest run"
 	},
@@ -67,6 +66,7 @@
 		"@types/tinycolor2": "^1.4.6",
 		"@types/ua-parser-js": "^0.7.39",
 		"bumpp": "^12.3.0",
+		"cf": "^1.4.0",
 		"dotenv": "^18.0.10",
 		"glob": "^15.0.0",
 		"html-minifier": "^5.5.0",
@@ -98,7 +98,6 @@
 		"workbox-build": "^7.4.1",
 		"workbox-range-requests": "^7.4.1",
 		"workbox-routing": "^7.4.1",
-		"wrangler": "^4.169.1",
 		"zod": "^4.6.7"
 	},
 	"packageManager": "pnpm@12.25.1",

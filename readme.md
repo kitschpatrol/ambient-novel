@@ -143,6 +143,8 @@ conda deactivate
 
 The app is deployed to a Cloudflare Worker manually via the `release` command. The site was migrated from Scott's DreamHost server in February 2026.
 
+`pnpm build` writes the static site to `./build`, and `cf deploy ./build` uploads it with the settings in [`cloudflare.config.ts`](./cloudflare.config.ts). After building, run `pnpm exec cf deploy ./build --dry-run` to check the deployment without uploading anything.
+
 Note: The deployment server _must_ support HTTP 206 range requests to successfully set `currentTime` on audio elements on chrome.
 
 ### Known issues
