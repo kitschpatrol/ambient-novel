@@ -161,14 +161,14 @@ const countCachedItems = async () => {
 	let totalCount = 0
 
 	// Get the keys of all cache names
-	const cacheNames: string[] = await caches.keys()
+	const cacheNames = await caches.keys()
 
 	for (const name of cacheNames) {
 		// Open each cache by its name
 		const cache = await caches.open(name)
 
 		// Get keys of all items in this cache
-		const requestKeys: Request[] = (await cache.keys()) as Request[]
+		const requestKeys = (await cache.keys()) as Request[]
 
 		// Add the count of items in this cache to the total count
 		totalCount += requestKeys.length

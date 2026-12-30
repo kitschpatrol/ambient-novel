@@ -1,7 +1,7 @@
 import { cspellConfig } from '@kitschpatrol/cspell-config'
 
 export default cspellConfig({
-	ignorePaths: ['./data-generated/**/*', './build/**/*', '**/changelog.md'],
+	ignorePaths: ['./data-generated/**/*', './build/**/*'],
 	words: [
 		'adelay',
 		'afterall',

@@ -14,8 +14,8 @@
 	// this is an optimization to play well with the service worker
 	// pre-caching and cut down initial load time
 
-	let targetTimeProxy: number = targetTime
-	let currentTimeProxy: number = currentTime
+	let targetTimeProxy = targetTime
+	let currentTimeProxy = currentTime
 	let isPlayingProxy = isPlaying
 
 	// A bit precarious

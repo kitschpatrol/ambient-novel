@@ -1,5 +1,5 @@
 <script lang="ts" strictEvents>
-	import type { Container, Engine, ISourceOptions } from '@tsparticles/engine'
+	import type { Container, ISourceOptions } from '@tsparticles/engine'
 	import { loadSlim } from '@tsparticles/slim'
 	import Particles, { particlesInit } from '@tsparticles/svelte'
 	import { onMount } from 'svelte' // If you are going to use `loadSlim`, install the "tsparticles-slim" package too.
@@ -63,7 +63,7 @@
 		mounted = true
 	})
 
-	void particlesInit(async (engine: Engine) => {
+	void particlesInit(async (engine) => {
 		// You can use main to customize the tsParticles instance adding presets or custom shapes
 		// this loads the tsparticles package bundle, it's the easiest method for getting everything ready
 		// starting from v2 you can add only the features you need reducing the bundle size

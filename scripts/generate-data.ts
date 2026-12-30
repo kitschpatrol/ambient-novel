@@ -99,7 +99,7 @@ const config = {
 	speechSettings: {
 		annunciateTitles: true, // True if scott reads the chapter name at the start of the track, or if we want the generated audio to include this
 		generatedDataDir: './data-generated',
-		outputDir: null, // Where generated TTS ends up
+		outputDir: null as null | string, // Where generated TTS ends up
 		regenerateCompressed: false,
 		regenerateSource: false, // Runs TTS on the script
 		regenerateTranscript: false,
@@ -195,7 +195,6 @@ if (config.speechSettings.regenerateSource) {
 
 createIntermediatePaths(config.jsonSettings.outputFile, true)
 
-// eslint-disable-next-line ts/no-unnecessary-condition
 if (config.speechSettings.outputDir !== null) {
 	createIntermediatePaths(
 		config.speechSettings.outputDir,

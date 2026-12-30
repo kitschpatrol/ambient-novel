@@ -9,7 +9,7 @@
 
 	let audioElement: HTMLAudioElement | undefined
 	let isInOutro = false
-	let currentTimeProxy: number = currentTime
+	let currentTimeProxy = currentTime
 
 	onMount(() => {
 		if (audioElement) {

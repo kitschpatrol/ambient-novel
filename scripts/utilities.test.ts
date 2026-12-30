@@ -105,7 +105,12 @@ describe('stripEmojis', () => {
 
 	it('removes glyphs that the PDF scraper substitutes for emoji', () => {
 		// Escaped so editors can't normalize them to other code points
-		expect(stripEmojis('Coco\uF98A Chaplin\uF49C Buster\uF5DD')).toBe('Coco Chaplin Buster')
+		const cocoGlyph = '\uF98A'
+		const chaplinGlyph = '\uF49C'
+		const busterGlyph = '\uF5DD'
+		expect(stripEmojis(`Coco${cocoGlyph} Chaplin${chaplinGlyph} Buster${busterGlyph}`)).toBe(
+			'Coco Chaplin Buster',
+		)
 	})
 
 	it('keeps digits and symbols that are only emoji with a variation selector', () => {

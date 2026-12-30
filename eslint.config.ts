@@ -12,7 +12,6 @@ export default eslintConfig(
 				],
 			},
 		},
-		ignores: ['**/changelog.md'],
 		js: {
 			overrides: {
 				'depend/ban-dependencies': [
@@ -67,7 +66,7 @@ export default eslintConfig(
 				'depend/ban-dependencies': [
 					'error',
 					{
-						allowed: ['execa', 'glob', 'read-package-up'],
+						allowed: ['glob'],
 					},
 				],
 			},

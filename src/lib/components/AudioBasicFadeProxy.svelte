@@ -7,8 +7,8 @@
 	export let isPlaying = false
 	export let currentTime = 0
 
-	let isPlayingProxy: boolean = isPlaying
-	let currentTimeProxy: number = currentTime
+	let isPlayingProxy = isPlaying
+	let currentTimeProxy = currentTime
 
 	// Don't load the audio until it's first played,
 	// this is an optimization to play well with the service worker

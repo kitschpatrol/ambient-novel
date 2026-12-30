@@ -8,7 +8,6 @@
 /* eslint-disable ts/no-unsafe-call */
 /* eslint-disable ts/no-unsafe-member-access */
 
-import type { Node } from 'node-html-parser'
 import synchronizedPrettier from '@prettier/sync'
 import { glob } from 'glob'
 import leven from 'leven'
@@ -581,7 +580,7 @@ export function alignTranscriptToAudioWithWordLevelTimings(
 		)
 
 		// Console.log(`chunk ${chunkNumber}: ${JSON.stringify(chunk, null, 2)}`);
-		const timingsRawJson: string = runCommand(
+		const timingsRawJson = runCommand(
 			`conda run -n whisperx python ./scripts/whisperxAlign.py --audio_file="${sourceAudioFile}" --transcript="${chunk.text}" --start_time=${chunk.start} --end_time=${chunk.end}`,
 		)
 
@@ -608,7 +607,7 @@ export function escapeRegex(inputString: string): string {
 // takes "vermillion."
 // returns "(<span.*>)?v(<\/span>)?e(<\/span>)?r(<\/span>)?m(<\/span>)?i(<\/span>)?l(<\/span>)?l(<\/span>)?i(<\/span>)?o(<\/span>)?n(<\/span>)?\.(<\/span>)?"
 export function generateRegexForString(inputString: string): RegExp {
-	const emojiRegex = '([\uD800-\uDBFF][\uDC00-\uDFFF]|p{Emoji_Presentation}|p{Emoji}\uFE0F)?'
+	const emojiRegex = String.raw`([\uD800-\uDBFF][\uDC00-\uDFFF]|p{Emoji_Presentation}|p{Emoji}\uFE0F)?`
 
 	return new RegExp(
 		[
@@ -657,7 +656,7 @@ export function stripTagNodeHtml(
 
 	// Innermost first, since unwrapping an outer element leaves its children's
 	// parentNode pointing at the detached element
-	elements.toReversed().forEach((element: HTMLElement) => {
+	elements.toReversed().forEach((element) => {
 		const parentElement = element.parentNode
 
 		if (!parentElement) {
@@ -678,7 +677,7 @@ export function stripTagNodeHtml(
 		}
 
 		// Insert the children of the element back in place
-		element.childNodes.forEach((child: Node, i: number) => {
+		element.childNodes.forEach((child, i) => {
 			const offset = replacementText === undefined || replacementText === '' ? 0 : 1
 			parentElement.childNodes.splice(index + offset + i, 0, child)
 		})
@@ -686,7 +685,7 @@ export function stripTagNodeHtml(
 }
 
 export function replaceTextNodeHtml(element: HTMLElement, find: RegExp, replace: string): void {
-	element.childNodes.forEach((node: Node) => {
+	element.childNodes.forEach((node) => {
 		// Text nodes have a nodeType of 3
 		if (node instanceof TextNode) {
 			node.rawText = node.rawText.replace(find, () => replace)

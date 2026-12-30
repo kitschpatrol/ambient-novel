@@ -128,7 +128,7 @@
 	$: isPlaying ? playAudio() : pauseAudio()
 	$: audioElement && seekAudio(targetTime)
 
-	let currentTimeProxy: number = currentTime
+	let currentTimeProxy = currentTime
 	let isInOutro = false
 
 	$: !isInOutro && (currentTime = currentTimeProxy)
