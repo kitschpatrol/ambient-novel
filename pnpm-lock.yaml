@@ -197,6 +197,9 @@ importers:
       '@kitschpatrol/chagent':
         specifier: ^0.8.0
         version: 0.8.0(bumpp@12.3.0)
+      '@kitschpatrol/mtow':
+        specifier: ^1.0.0
+        version: 1.0.0
       '@kitschpatrol/shared-config':
         specifier: ^8.15.0
         version: 8.15.0(@clack/prompts@1.9.0)(@pnpm/logger@1100.0.0)(@types/estree@1.0.11)(@types/node@24.13.6)(@types/unist@3.0.3)(@typescript-eslint/utils@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(jiti@2.7.0)(mdast-util-from-markdown@2.1.0(supports-color@10.2.2))(mdast-util-mdx@3.0.0(supports-color@10.2.2))(micromark-util-types@2.0.3)(postcss-html@2.0.1(postcss@8.5.34))(remark-parse@11.0.0(supports-color@10.2.2))(stylelint-order@9.0.0(stylelint@18.1.0))(supports-color@10.2.2)(svelte@4.2.20)(typescript@6.0.3)(vitest@3.2.7(@types/debug@4.1.13)(@types/node@24.13.6)(lightningcss@1.33.0)(supports-color@10.2.2)(terser@5.51.4))
@@ -2052,6 +2055,11 @@ packages:
 
   '@kitschpatrol/mdat-config@8.15.0':
     resolution: {integrity: sha512-pnUexc/Ru0D5aV2Tz7pivjUKMGHt3gIoYe2HcrD0Kn9u+Bs40zZL34E/B5DW/mazzXOI8hrtd4kS5aKqdUc2dA==}
+    engines: {node: ^24.16.0 || >=26.3.0}
+    hasBin: true
+
+  '@kitschpatrol/mtow@1.0.0':
+    resolution: {integrity: sha512-aA7nRKJlI8wwXujI+p8ZP8YiR+XeOnFPK8ryPh8jHlbT+SfqbpPxFrBDhNiI/K44ACqo3p4Cw4HQaJS1qK8A0A==}
     engines: {node: ^24.16.0 || >=26.3.0}
     hasBin: true
 
@@ -5445,6 +5453,10 @@ packages:
 
   ignore@7.0.17:
     resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==}
+    engines: {node: '>= 4'}
+
+  ignore@7.0.18:
+    resolution: {integrity: sha512-bI/oTzsM5+A0ZoAToYlhqkGAsbmxf8P2umUxhZXW12h2OzBYmy5BqRITFzd7FIzbS7fK15X4t6JmyzXgzdel+g==}
     engines: {node: '>= 4'}
 
   import-fresh@4.0.1:
@@ -10175,6 +10187,14 @@ snapshots:
       - supports-color
       - typescript
 
+  '@kitschpatrol/mtow@1.0.0':
+    dependencies:
+      ignore: 7.0.18
+      lognow: 0.9.1
+      yargs: 18.2.1
+    transitivePeerDependencies:
+      - electron
+
   '@kitschpatrol/node-inspect-extracted@3.3.4-fork.2': {}
 
   '@kitschpatrol/node-inspect-extracted@3.3.6-fork.1': {}
@@ -13859,6 +13879,8 @@ snapshots:
   ignore@5.3.2: {}
 
   ignore@7.0.17: {}
+
+  ignore@7.0.18: {}
 
   import-fresh@4.0.1: {}
 
