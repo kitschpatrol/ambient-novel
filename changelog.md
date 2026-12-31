@@ -9,6 +9,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [2.1.5] - 2026-12-31
+
+### Changed
+
+- Cache SvelteKit’s hashed assets under `/_app/immutable/` for one year with immutable cache headers.
+
+### Fixed
+
+- Serve the error page for unknown URLs on Cloudflare and preserve the prerendered home page by writing the fallback to `404.html`.
+
+### Documentation
+
+- Document the static build output, Cloudflare deployment configuration, and `pnpm exec cf deploy ./build --dry-run` verification command.
+
+### Maintenance
+
+- Regenerate package metadata alongside the changelog during `pnpm release` and push commits and tags after deployment succeeds.
+- Replace the custom `version.json` generation script and its dependencies with the `unplugin-metascope` Vite plugin.
+- Check build output against Cloudflare Workers paid-tier limits with `mtow` during `pnpm build`.
+- Migrate Cloudflare deployment from Wrangler to `cf deploy ./build` and `cloudflare.config.ts`.
+- Remove the Wrangler-based `preview-server` script and run `poptab` before Vite starts `pnpm preview`.
+- Refresh build and content-generation dependencies, including `string-strip-html` 14, `node-html-parser`, `html-minifier`, and PostCSS.
+- Upgrade contributor tooling to pnpm 12.31.0, shared-config 8.16, and `chagent` 0.11, and update pnpm audit settings and dependency overrides for glob 15 and ESLint 10.
+- Remove unused dependencies and lint exceptions, simplify TypeScript annotations across components and content scripts, and clarify the emoji test fixtures.
+- Use `git merge-base --is-ancestor` to verify release tags against the default branch and refresh GitHub Actions for CI, releases, repository metadata, and dependency updates.
+
 ## [2.1.4] - 2026-12-02
 
 ### Changed
@@ -116,3 +142,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [2.1.2]: https://github.com/kitschpatrol/ambient-novel/compare/v2.1.1...v2.1.2
 [2.1.3]: https://github.com/kitschpatrol/ambient-novel/compare/v2.1.2...v2.1.3
 [2.1.4]: https://github.com/kitschpatrol/ambient-novel/compare/v2.1.3...v2.1.4
+[2.1.5]: https://github.com/kitschpatrol/ambient-novel/compare/v2.1.4...v2.1.5
