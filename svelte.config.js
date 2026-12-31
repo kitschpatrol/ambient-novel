@@ -7,7 +7,7 @@ const config = {
 	// Consult https://kit.svelte.dev/docs/integrations#preprocessors
 	kit: {
 		adapter: adapter({
-			fallback: 'index.html',
+			fallback: '404.html',
 			precompress: false,
 		}),
 		// ServiceWorker: {
