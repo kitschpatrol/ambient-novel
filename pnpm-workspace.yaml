@@ -9,21 +9,16 @@ audit:
     # upgrading to Vite 6+ and vitest 5.
     # cspell:disable-next-line
     - GHSA-82fw-gwwq-j7x9
-minimumReleaseAgeExclude:
-  - '@kitschpatrol/mtow@1.0.0'
-  - lognow@0.9.1
-  - metascope@0.15.1
-  - unplugin-metascope@1.0.0
 overrides:
   # These callers use glob's promise API. Remove each override when the caller upgrades from glob 10.
-  '@npmcli/map-workspaces@3>glob@10': ^15.0.0
-  '@npmcli/package-json@5>glob@10': ^15.0.0
+  '@npmcli/map-workspaces@3>glob@10': ^15.0.20
+  '@npmcli/package-json@5>glob@10': ^15.0.20
   # Remove once the installed version declares ESLint 10 support.
   # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075
   # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081
   eslint-plugin-jsx-a11y@6>eslint:peer: ^10.0.0
   # unified-engine 11 uses hasMagic() and the promise returned by glob(). Remove when v11 leaves the tree.
-  'unified-engine@11>glob@10': ^15.0.0
+  'unified-engine@11>glob@10': ^15.0.20
   # SvelteKit 2's Svelte 4 detection in `client/state.svelte.js` fails in the server bundle,
   # because esbuild reformats `onMount` so it no longer matches the detection regex. Rollup
   # 4.64.5 tree-shakes the runes branch that runs instead. Rollup 4.64.6+ keeps it
